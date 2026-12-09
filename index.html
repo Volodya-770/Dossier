@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dossier de Proyectos 2025–2026 — Vladimir Delgado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --line-strong: #cbd5e1;
+      --paper: #f8fafc;
+      --surface: #ffffff;
+      --accent: #1d4ed8;
+      --accent-dark: #1e3a8a;
+      --accent-soft: #eff6ff;
+      --gold: #b45309;
+      --gold-soft: #fef3c7;
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+      --radius: 14px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Fraunces', Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Top Interactive Toolbar (Hidden on Print) */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      padding: 0.75rem 1.5rem;
+    }
+
+    .toolbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-soft);
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .action-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.48rem 0.95rem;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+
+    /* Page Container */
+    .document {
+      max-width: 1080px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.5rem;
+    }
+
+    /* Cover / Hero Card */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 58%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 3.25rem 3rem 2.75rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 2rem;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(96, 165, 250, 0.22) 0%, rgba(30, 58, 138, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      background: rgba(147, 197, 253, 0.12);
+      border: 1px solid rgba(147, 197, 253, 0.25);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    .period-badge {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      letter-spacing: 0.04em;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      line-height: 1.12;
+      font-weight: 600;
+      margin-bottom: 0.9rem;
+      max-width: 780px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: #cbd5e1;
+      max-width: 720px;
+      margin-bottom: 2.25rem;
+    }
+
+    .profile-bar {
+      display: grid;
+      grid-template-columns: 1.3fr 1.7fr;
+      gap: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      align-items: end;
+    }
+
+    .profile-name {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .profile-role {
+      font-size: 0.9rem;
+      color: #93c5fd;
+      margin-top: 0.15rem;
+    }
+
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.4rem;
+      justify-content: flex-end;
+      font-size: 0.86rem;
+      color: #e2e8f0;
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .contact-label {
+      color: #94a3b8;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-value {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.95rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.1;
+      margin-bottom: 0.3rem;
+    }
+
+    .kpi-label {
+      font-size: 0.83rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Capabilities Overview */
+    .capabilities {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.75rem 2rem;
+      margin-bottom: 2.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .capabilities-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+
+    .cap-item h4 {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+    }
+
+    .cap-item p {
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    /* Section Header */
+    .section {
+      margin-bottom: 3rem;
+      scroll-margin-top: 84px;
+    }
+
+    .section.hidden {
+      display: none;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.85rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .section-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .section-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      max-width: 420px;
+      text-align: right;
+    }
+
+    /* Project Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .cards-grid.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.6rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--line-strong);
+    }
+
+    .card.featured {
+      grid-column: 1 / -1;
+      border-left: 4px solid var(--accent);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .card-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      white-space: nowrap;
+    }
+
+    .card-badge.gold {
+      background: var(--gold-soft);
+      color: #92400e;
+    }
+
+    .card-badge.emerald {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    .card h3 {
+      font-size: 1.22rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.28;
+      margin-bottom: 0.25rem;
+    }
+
+    .card-client {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .card-summary {
+      font-size: 0.91rem;
+      color: var(--ink-soft);
+      margin-bottom: 1rem;
+    }
+
+    .deliverables {
+      list-style: none;
+      margin-bottom: 1.15rem;
+      display: grid;
+      gap: 0.42rem;
+    }
+
+    .deliverables li {
+      position: relative;
+      padding-left: 1.15rem;
+      font-size: 0.87rem;
+      color: var(--ink-soft);
+    }
+
+    .deliverables li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Sub-modules inside Featured Consulado Card */
+    .subgrid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1rem 0 1.2rem;
+    }
+
+    .subcard {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+    }
+
+    .subcard h4 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.35rem;
+    }
+
+    .subcard p {
+      font-size: 0.83rem;
+      color: var(--ink-soft);
+      margin-bottom: 0.55rem;
+    }
+
+    .subcard .inline-link {
+      font-size: 0.79rem;
+    }
+
+    .card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.95rem;
+      border-top: 1px solid var(--line);
+      margin-top: auto;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      background: #f1f5f9;
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+    }
+
+    .project-link,
+    .inline-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .project-link:hover,
+    .inline-link:hover {
+      text-decoration: underline;
+      color: var(--accent-dark);
+    }
+
+    /* Closing CTA Footer */
+    .closing {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 2rem 2.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .closing h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .closing p {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      max-width: 780px;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero {
+        padding: 2.25rem 1.75rem;
+      }
+      .profile-bar {
+        grid-template-columns: 1fr;
+      }
+      .contact-grid {
+        justify-content: flex-start;
+      }
+      .kpi-grid,
+      .cap-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .cards-grid,
+      .subgrid {
+        grid-template-columns: 1fr;
+      }
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .section-desc {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .kpi-grid,
+      .cap-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print / PDF Export Optimization */
+    @page {
+      size: A4;
+      margin: 14mm 14mm 15mm 14mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        font-size: 9.5pt;
+        color: #0f172a;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .document {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+
+      .hero {
+        padding: 1.75rem 2rem;
+        margin-bottom: 1.25rem;
+        box-shadow: none;
+        border-radius: 12px;
+      }
+
+      .hero h1 {
+        font-size: 22pt;
+      }
+
+      .kpi-grid {
+        gap: 0.65rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .kpi-card,
+      .capabilities,
+      .card,
+      .closing {
+        box-shadow: none;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .capabilities {
+        padding: 1.1rem 1.35rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .section {
+        margin-bottom: 1.65rem;
+      }
+
+      .section.hidden {
+        display: block !important;
+      }
+
+      .section-header {
+        break-after: avoid;
+        page-break-after: avoid;
+        margin-bottom: 0.9rem;
+        padding-bottom: 0.45rem;
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.85rem;
+      }
+
+      .card {
+        padding: 1rem 1.15rem;
+      }
+
+      .subgrid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.65rem;
+      }
+
+      .subcard {
+        padding: 0.7rem 0.8rem;
+      }
+
+      a {
+        color: var(--accent-dark);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Interactive Toolbar (hidden when printing/exporting PDF) -->
+  <nav class="toolbar" aria-label="Controles del dossier">
+    <div class="toolbar-inner">
+      <div class="filter-group" role="tablist" aria-label="Filtrar por categoría">
+        <button class="filter-btn active" type="button" data-filter="all">Todos los proyectos</button>
+        <button class="filter-btn" type="button" data-filter="web">Sitios Web (5)</button>
+        <button class="filter-btn" type="button" data-filter="apps">Aplicaciones e IA (3)</button>
+        <button class="filter-btn" type="button" data-filter="erp">ERP e Infraestructura (2)</button>
+        <button class="filter-btn" type="button" data-filter="cursos">Formación (1)</button>
+      </div>
+      <div class="action-group">
+        <button class="btn btn-primary" id="printBtn" type="button">
+          🖨️ Exportar PDF
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="document" id="dossierRoot">
+    <!-- Cover / Executive Header -->
+    <header class="hero">
+      <div class="hero-top">
+        <span class="eyebrow">Portafolio de Referencia Profesional</span>
+        <span class="period-badge">Proyectos Realizados · 2025 – 2026</span>
+      </div>
+      <h1>Dossier de Soluciones Digitales, Aplicaciones e IA</h1>
+      <p class="hero-subtitle">
+        Selección de proyectos diseñados, desarrollados y puestos en producción entre 2025 y 2026: sitios web de alto impacto, asistentes virtuales con procesamiento de lenguaje natural, ecosistemas institucionales, infraestructura cloud, integraciones ERP Oracle y formación corporativa en IA agéntica.
+      </p>
+
+      <div class="profile-bar">
+        <div>
+          <div class="profile-name">Vladimir Delgado</div>
+          <div class="profile-role">Arquitectura Web · Desarrollo de Aplicaciones · IA &amp; Infraestructura</div>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-item">
+            <span class="contact-label">Email</span>
+            <span>vladimir.delgado.2022@gmail.com</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Teléfono</span>
+            <span>+58 416-5513298</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Ubicación</span>
+            <span>Venezuela · Remoto Global</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Key Metrics Strip -->
+    <section class="kpi-grid" aria-label="Resumen de impacto">
+      <div class="kpi-card">
+        <div class="kpi-value">5</div>
+        <div class="kpi-label">Sitios web y landings en producción (ES / EN)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">4+</div>
+        <div class="kpi-label">Aplicaciones, plataformas cloud y paneles de gestión</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">2</div>
+        <div class="kpi-label">Asistentes virtuales con NLP (Web y WhatsApp)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">360°</div>
+        <div class="kpi-label">Ciclo completo: diseño, desarrollo, servidor y formación</div>
+      </div>
+    </section>
+
+    <!-- Core Capabilities -->
+    <section class="capabilities" aria-label="Áreas de especialidad">
+      <div class="capabilities-title">Capacidades y Enfoque de Trabajo</div>
+      <div class="cap-grid">
+        <div class="cap-item">
+          <h4>Presencia Web &amp; Conversión</h4>
+          <p>Diseño, construcción, despliegue y mantenimiento de sitios institucionales, editoriales, bilingües y landing pages orientadas a resultados.</p>
+        </div>
+        <div class="cap-item">
+          <h4>Aplicaciones &amp; IA Aplicada</h4>
+          <p>Desarrollo de sistemas a medida, paneles administrativos y asistentes virtuales conversacionales integrados a Web y WhatsApp.</p>
+        </div>
+        <div class="cap-item">
+          <h4>Cloud, Seguridad &amp; Servidores</h4>
+          <p>Administración de servidores VPS, monitoreo (Cockpit), optimización y protección con Cloudflare, analítica y endurecimiento de seguridad.</p>
+        </div>
+        <div class="cap-item">
+          <h4>ERP Oracle &amp; Capacitación</h4>
+          <p>Integraciones API, facturación digital, chats de IA sobre ERP sqlFIGO y diseño de programas formativos en IA Agéntica para equipos técnicos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: SITIOS WEB -->
+    <section class="section" data-category="web">
+      <div class="section-header">
+        <div>
+          <span class="section-num">Sección 01</span>
+          <h2>Sitios Web y Experiencias Digitales</h2>
+        </div>
+        <p class="section-desc">Diseño, desarrollo, publicación y evolución continua de plataformas web para clientes culturales, institucionales y comerciales.</p>
+      </div>
+
+      <div class="cards-grid">
+        <!-- Hecho de Vida -->
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <h3>Hecho de Vida</h3>
+              <span class="card-badge">Editorial · Bilingüe</span>
+            </div>
+            <div class="card-client">Proyecto literario y podcast de Eve Phoenix</div>
+            <p class="card-summary">
+              Plataforma web inmersiva diseñada para presentar el universo literario, los libros y el podcast de la autora con una narrativa visual cuidada y versiones completas en español e inglés.
+            </p>
+            <ul class="deliverables">
+              <li>Diseño visual y arquitectura de experiencia inmersiva.</li>
+              <li>Implementación bilingüe (español e inglés) y publicación en producción.</li>
+              <li>Mantenimiento técnico y actualizaciones continuas.</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <div class="tags">
+              <span class="tag">Diseño Web</span>
+              <span class="tag">ES / EN</span>
+              <span class="tag">Mantenimiento</span>
+            </div>
+            <a class="project-link" href="https://hechodevida.com/es/" target="_blank" rel="noopener noreferrer">hechodevida.com/es/ ↗</a>
+          </div>
+        </article>
+
+        <!-- LYS Landscaping -->
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <h3>LYS Landscaping LLC</h3>
+              <span class="card-badge">Servicios · EE. UU.</span>
+            </div>
+            <div class="card-client">Servicios profesionales de paisajismo en Utah County</div>
+            <p class="card-summary">
+              Landing page comercial en inglés orientada a la captación de clientes locales y solicitud de presupuestos para servicios de jardinería, mantenimiento de áreas verdes y poda en Utah.
+            </p>
+            <ul class="deliverables">
+              <li>Diseño y construcción enfocados en claridad de oferta y conversión.</li>
+              <li>Publicación optimizada para mercado local estadounidense.</li>
+              <li>Mantenimiento continuo y soporte operativo.</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <div class="tags">
+              <span class="tag">Landing Page</span>
+              <span class="tag">Inglés</span>
+              <span class="tag">Captación</span>
+            </div>
+            <a class="project-link" href="https://lysslc.com/" target="_blank" rel="noopener noreferrer">lysslc.com ↗</a>
+          </div>
+        </article>
+
+        <!-- Chila Piña -->
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <h3>De vuelta a ti — Workshop</h3>
+              <span class="card-badge">Educación · Bienestar</span>
+            </div>
+            <div class="card-client">Chila Piña · Programa online de 5 módulos</div>
+            <p class="card-summary">
+              Landing page de lanzamiento y conversión para el workshop online de bienestar integral, estructurada para comunicar la propuesta de valor, testimonios y el recorrido de 5 módulos.
+            </p>
+            <ul class="deliverables">
+              <li>Diseño persuasivo orientado a registros y ventas de taller digital.</li>
+              <li>Construcción responsive y publicación lista para campañas.</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <div class="tags">
+              <span class="tag">Landing Page</span>
+              <span class="tag">Lanzamiento</span>
+              <span class="tag">UX Conversión</span>
+            </div>
+            <a class="project-link" href="https://chilapina.com/devueltati/" target="_blank" rel="noopener noreferrer">chilapina.com/devueltati/ ↗</a>
+          </div>
+        </article>
+
+        <!-- España Sabor -->
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <h3>Festival Gastronómico España Sabor</h3>
+              <span class="card-badge gold">Cultural · Eventos</span>
+            </div>
+            <div class="card-client">Con apoyo de la Oficina Cultural de la Embajada de España</div>
+            <p class="card-summary">
+              Sitio web oficial del festival dedicado a exaltar la gastronomía española en el marco de la Fiesta Nacional de España, integrando registro de asistentes y vitrina de restaurantes participantes.
+            </p>
+            <ul class="deliverables">
+              <li>Diseño editorial temático, construcción y publicación del portal del evento.</li>
+              <li>Sección de restaurantes participantes y flujo de registro.</li>
+              <li>Mantenimiento y soporte durante el ciclo del festival.</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <div class="tags">
+              <span class="tag">Sitio de Evento</span>
+              <span class="tag">Registro</span>
+              <span class="tag">Mantenimiento</span>
+            </div>
+            <a class="project-link" href="https://xn--espaa-sabor-4db.com/" target="_blank" rel="noopener noreferrer">españa-sabor.com ↗</a>
+          </div>
+        </article>
+
+        <!-- Consulado Honorario Sitio Web -->
+        <article class="card featured">
+          <div>
+            <div class="card-top">
+              <h3>Portal Web — Consulado Honorario de España en Barquisimeto</h3>
+              <span class="card-badge">Institucional · Atención Ciudadana</span>
+            </div>
+            <div class="card-client">Consulado Honorario de España en Barquisimeto</div>
+            <p class="card-summary">
+              Portal institucional oficial concebido como punto central de información de trámites, requisitos, novedades y acceso directo a los servicios digitales y solicitud de citas consulares.
+            </p>
+            <ul class="deliverables">
+              <li>Diseño, construcción, publicación y mantenimiento evolutivo del sitio institucional.</li>
+              <li>Integración directa con el sistema de citas y el asistente virtual de atención ciudadana.</li>
+              <li>Configuración de Google Analytics para medición de tráfico y análisis de comportamiento de usuarios.</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <div class="tags">
+              <span class="tag">Portal Institucional</span>
+              <span class="tag">Google Analytics</span>
+              <span class="tag">Mantenimiento</span>
+            </div>
+            <a class="project-link" href="https://consuladoespbqto.es/" target="_blank" rel="noopener noreferrer">consuladoespbqto.es ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 2: APLICACIONES E IA -->
+    <section class="section" data-category="apps">
+      <div class="section-header">
+        <div>
+          <span class="section-num">Sección 02</span>
+          <h2>Aplicaciones, Plataformas e Inteligencia Artificial</h2>
+        </div>
+        <p class="section-desc">Sistemas productivos a medida, arquitectura cloud, seguridad aplicativa y soluciones de IA conversacional.</p>
+      </div>
+
+      <div class="cards-grid">
+        <!-- Star System -->
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <h3>Star System Cloud</h3>
+              <span class="card-badge">SaaS · Infraestructura &amp; Seguridad</span>
+            </div>
+            <div class="card-client">Plataforma de ventas, inventario y caja en tiempo real</div>
+            <p class="card-summary">
+              Puesta en marcha de infraestructura cloud, desarrollo administrativo y fortalecimiento integral de seguridad para plataforma comercial orientada a negocios al detal, mayoristas y restaurantes.
+            </p>
+            <ul class="deliverables">
+              <li>Instalación, configuración y mantenimiento del servidor VPS para <strong>starsystemcloud.com</strong>.</li>
+              <li>Construcción de página de administración general del sistema.</li>
+              <li>Revisión y desarrollo de mejoras de seguridad para la aplicación.</li>
+              <li>Configuración de Cloudflare (protección/rendimiento) y Google Analytics.</li>
+              <li>Despliegue de panel de administración del servidor (Cockpit) y herramientas de monitoreo.</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <div class="tags">
+              <span class="tag">VPS / Linux</span>
+              <span class="tag">Cockpit</span>
+              <span class="tag">Cloudflare</span>
+              <span class="tag">Seguridad</span>
+              <span class="tag">Analytics</span>
+            </div>
+            <a class="project-link" href="https://starsystemcloud.com/" target="_blank" rel="noopener noreferrer">starsystemcloud.com ↗</a>
+          </div>
+        </article>
+
+        <!-- Asistente Virtual Lumen -->
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <h3>Asistente Virtual Lumen</h3>
+              <span class="card-badge emerald">Producto Propio · IA / NLP</span>
+            </div>
+            <div class="card-client">Motor conversacional reutilizable multi-proyecto</div>
+            <p class="card-summary">
+              Diseño y desarrollo de un asistente virtual liviano con procesamiento de lenguaje natural (NLP), capaz de comprender consultas reales, responder con precisión y sostener el hilo conversacional.
+            </p>
+            <ul class="deliverables">
+              <li>Arquitectura ligera optimizada para baja latencia y eficiencia operativa.</li>
+              <li>Comprensión de lenguaje natural y gestión de contexto conversacional.</li>
+              <li>Diseño modular y configurable para desplegarse rápidamente en cualquier negocio o institución.</li>
+              <li>Motor base validado en producción (atención web y WhatsApp).</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <div class="tags">
+              <span class="tag">NLP / IA</span>
+              <span class="tag">Motor Propio</span>
+              <span class="tag">Multicanal</span>
+              <span class="tag">Configurable</span>
+            </div>
+            <span class="tag" style="background: var(--emerald-soft); color: var(--emerald);">En producción</span>
+          </div>
+        </article>
+
+        <!-- Ecosistema Consulado -->
+        <article class="card featured">
+          <div>
+            <div class="card-top">
+              <h3>Ecosistema de Aplicaciones — Consulados de España en Venezuela</h3>
+              <span class="card-badge">Institucional · Producción Activa</span>
+            </div>
+            <div class="card-client">Consulado Honorario de España en Barquisimeto y oficinas consulares en Venezuela</div>
+            <p class="card-summary">
+              Suite integral de software desarrollada para digitalizar la atención al ciudadano, automatizar respuestas frecuentes en múltiples canales y optimizar la gestión operativa interna en oficinas consulares.
+            </p>
+
+            <div class="subgrid">
+              <div class="subcard">
+                <h4>1. Sistema de Citas Consulares</h4>
+                <p>Aplicación web paso a paso para selección de trámite, fecha/hora y confirmación automática, acompañada de su panel privado de administración de agenda.</p>
+                <div>
+                  <a class="inline-link" href="https://consuladoespbqto.es/SolicitarCita/" target="_blank" rel="noopener noreferrer">Solicitar Cita ↗</a>
+                  &nbsp;·&nbsp;
+                  <a class="inline-link" href="https://consuladoespbqto.es/SolicitarCita/admin/login.php" target="_blank" rel="noopener noreferrer">Panel Admin ↗</a>
+                </div>
+              </div>
+
+              <div class="subcard">
+                <h4>2. Asistente Virtual Lucía</h4>
+                <p>Atención automatizada al público vía Web (integrada en el portal del Consulado) y vía WhatsApp (<strong>+58 416-3522718</strong>), potenciada por el motor Lumen.</p>
+                <a class="inline-link" href="https://consuladoespbqto.es/" target="_blank" rel="noopener noreferrer">Ver en portal web ↗</a>
+              </div>
+
+              <div class="subcard">
+                <h4>3. Dashboard Backend Civis (v1.3)</h4>
+                <p>Desarrollo y evolución continua de la aplicación backend para el seguimiento y atención en oficinas de los Consulados de España en Venezuela.</p>
+                <span class="tag">Versión actual: 1.3</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="tags">
+              <span class="tag">Gestión de Citas</span>
+              <span class="tag">Panel Admin</span>
+              <span class="tag">Asistente Web + WhatsApp</span>
+              <span class="tag">Backend Civis v1.3</span>
+            </div>
+            <a class="project-link" href="https://consuladoespbqto.es/SolicitarCita/" target="_blank" rel="noopener noreferrer">consuladoespbqto.es/SolicitarCita/ ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ERP E INFRAESTRUCTURA -->
+    <section class="section" data-category="erp">
+      <div class="section-header">
+        <div>
+          <span class="section-num">Sección 03</span>
+          <h2>ERP, Integraciones y Soporte de Infraestructura</h2>
+        </div>
+        <p class="section-desc">Modernización de sistemas empresariales Oracle, integración mediante APIs y continuidad operativa de servidores críticos.</p>
+      </div>
+
+      <div class="cards-grid">
+        <!-- ERP sqlFIGO -->
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <h3>ERP sqlFIGO — Integraciones y Desarrollo Oracle</h3>
+              <span class="card-badge">ERP · APIs &amp; Oracle</span>
+            </div>
+            <div class="card-client">Ecosistema empresarial sqlFIGO</div>
+            <p class="card-summary">
+              Extensión e integración del ERP empresarial hacia servicios modernos —APIs externas, facturación digital y chats impulsados por IA— junto con soporte evolutivo sobre tecnología Oracle.
+            </p>
+            <ul class="deliverables">
+              <li>Desarrollo de interfaces de integración para APIs de la empresa <strong>APB</strong>.</li>
+              <li>Diseño e implementación de interfaces para <strong>facturación digital</strong> y <strong>chats de IA</strong>.</li>
+              <li>Soporte especializado y desarrollo de formularios y reportes empresariales en tecnología Oracle.</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <div class="tags">
+              <span class="tag">Oracle</span>
+              <span class="tag">APIs REST</span>
+              <span class="tag">Facturación Digital</span>
+              <span class="tag">Chats de IA</span>
+            </div>
+            <span class="tag">Soporte &amp; Evolución</span>
+          </div>
+        </article>
+
+        <!-- Correo del Caroní -->
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <h3>Correo del Caroní</h3>
+              <span class="card-badge">Medios · Infraestructura</span>
+            </div>
+            <div class="card-client">Diario digital de referencia en Bolívar y Venezuela</div>
+            <p class="card-summary">
+              Mantenimiento preventivo, administración y actualización del servidor de publicación para garantizar estabilidad, disponibilidad y rendimiento de un portal informativo de alto tráfico.
+            </p>
+            <ul class="deliverables">
+              <li>Mantenimiento técnico y actualización continua de la infraestructura de servidor.</li>
+              <li>Soporte orientado a disponibilidad y continuidad del medio digital.</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <div class="tags">
+              <span class="tag">Administración de Servidores</span>
+              <span class="tag">Actualización</span>
+              <span class="tag">Alta Disponibilidad</span>
+            </div>
+            <a class="project-link" href="https://correodelcaroni.com/" target="_blank" rel="noopener noreferrer">correodelcaroni.com ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 4: CURSOS Y FORMACIÓN -->
+    <section class="section" data-category="cursos">
+      <div class="section-header">
+        <div>
+          <span class="section-num">Sección 04</span>
+          <h2>Formación Corporativa y Transferencia Tecnológica</h2>
+        </div>
+        <p class="section-desc">Programas diseñados a medida para acelerar la adopción práctica de Inteligencia Artificial en equipos de desarrollo y soporte.</p>
+      </div>
+
+      <div class="cards-grid single-col">
+        <article class="card featured" style="border-left-color: var(--gold);">
+          <div>
+            <div class="card-top">
+              <h3>Curso: IA Agéntica Aplicada a sqlFIGO</h3>
+              <span class="card-badge gold">Formación Corporativa · En Curso</span>
+            </div>
+            <div class="card-client">Impartido a constructores de sqlFIGO — Alfa Asesores de Occidente</div>
+            <p class="card-summary">
+              Diseño curricular completo y dictado de un programa de formación especializada para integrar flujos de trabajo con Inteligencia Artificial Agéntica directamente sobre el ecosistema ERP sqlFIGO.
+            </p>
+            <ul class="deliverables">
+              <li><strong>Track Técnico:</strong> orientado a constructores y desarrolladores para potenciar el desarrollo, análisis y mantenimiento con agentes de IA.</li>
+              <li><strong>Track de Soporte:</strong> enfocado en agilizar diagnósticos, resolución de incidencias y atención a usuarios finales.</li>
+              <li>Implementación activa con el equipo de constructores de sqlFIGO en <strong>Alfa Asesores de Occidente</strong>.</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <div class="tags">
+              <span class="tag">IA Agéntica</span>
+              <span class="tag">Track Técnico</span>
+              <span class="tag">Track Soporte</span>
+              <span class="tag">Capacitación In-Company</span>
+            </div>
+            <span class="tag" style="background: var(--gold-soft); color: #92400e;">Dictado actualmente</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Closing Footer -->
+    <footer class="closing">
+      <div>
+        <h3>¿Tienes un proyecto web, aplicación o iniciativa de IA en mente?</h3>
+        <p>
+          Disponible para consultoría, desarrollo a medida, modernización de sistemas, despliegue en la nube y programas de capacitación en IA aplicada para equipos técnicos y empresariales.
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const printBtn = document.getElementById('printBtn');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const sections = document.querySelectorAll('.section[data-category]');
+
+      // Print / Export PDF
+      printBtn.addEventListener('click', () => {
+        window.print();
+      });
+
+      // Category Filters with automatic smooth scroll to the selected section
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const filter = btn.dataset.filter;
+          let firstVisible = null;
+
+          sections.forEach((sec) => {
+            if (filter === 'all' || sec.dataset.category === filter) {
+              sec.classList.remove('hidden');
+              if (!firstVisible) firstVisible = sec;
+            } else {
+              sec.classList.add('hidden');
+            }
+          });
+
+          if (filter === 'all') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else if (firstVisible) {
+            firstVisible.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
