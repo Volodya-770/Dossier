@@ -36,6 +36,8 @@
 
     html {
       scroll-behavior: smooth;
+      max-width: 100%;
+      overflow-x: clip;
     }
 
     body {
@@ -43,6 +45,7 @@
       color: var(--ink);
       background: var(--paper);
       line-height: 1.6;
+      max-width: 100%;
       overflow-x: clip;
       -webkit-font-smoothing: antialiased;
     }
@@ -598,32 +601,33 @@
     /* Responsive */
     @media (max-width: 860px) {
       .toolbar {
-        padding: 0.65rem 1rem;
+        padding: 0.7rem 1rem;
       }
       .toolbar-inner {
         flex-direction: column;
         align-items: stretch;
-        gap: 0.55rem;
+        gap: 0.6rem;
+        width: 100%;
+        min-width: 0;
       }
       .filter-group {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        padding-bottom: 2px;
-      }
-      .filter-group::-webkit-scrollbar {
-        display: none;
+        display: flex;
+        flex-wrap: wrap;
+        width: 100%;
+        min-width: 0;
+        gap: 0.38rem;
       }
       .filter-btn {
-        flex: 0 0 auto;
-        white-space: nowrap;
+        font-size: 0.78rem;
+        padding: 0.36rem 0.7rem;
+        max-width: 100%;
       }
       .action-group {
-        justify-content: flex-end;
+        width: 100%;
+        justify-content: flex-start;
       }
       .section {
-        scroll-margin-top: 112px;
+        scroll-margin-top: 136px;
       }
       .hero {
         padding: 2.25rem 1.75rem;
@@ -652,53 +656,81 @@
     }
 
     @media (max-width: 560px) {
+      .toolbar {
+        position: static;
+        padding: 0.75rem 1rem;
+      }
+      .filter-group {
+        gap: 0.35rem;
+      }
+      .filter-btn {
+        font-size: 0.74rem;
+        padding: 0.34rem 0.62rem;
+      }
+      .action-group .btn {
+        width: 100%;
+        justify-content: center;
+        padding: 0.5rem 0.85rem;
+        font-size: 0.8rem;
+      }
+      .section {
+        scroll-margin-top: 16px;
+      }
       .document {
-        margin: 1.25rem auto 2.5rem;
+        margin: 1rem auto 2.5rem;
         padding: 0 1rem;
+        width: 100%;
       }
       .hero {
-        padding: 1.65rem 1.25rem;
+        padding: 1.5rem 1.2rem;
         border-radius: 16px;
         margin-bottom: 1.35rem;
       }
       .hero-top {
-        margin-bottom: 1.25rem;
+        margin-bottom: 1.15rem;
         gap: 0.5rem;
       }
+      .eyebrow {
+        font-size: 0.68rem;
+        padding: 0.28rem 0.68rem;
+        letter-spacing: 0.08em;
+      }
       .hero-subtitle {
-        font-size: 0.95rem;
-        margin-bottom: 1.5rem;
+        font-size: 0.94rem;
+        margin-bottom: 1.4rem;
       }
       .kpi-grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 0.75rem;
-        margin-bottom: 1.5rem;
+        gap: 0.7rem;
+        margin-bottom: 1.4rem;
       }
       .kpi-card {
-        padding: 1rem 1rem;
+        padding: 0.95rem;
+        min-width: 0;
       }
       .kpi-value {
-        font-size: 1.55rem;
+        font-size: 1.5rem;
       }
       .kpi-label {
-        font-size: 0.78rem;
+        font-size: 0.77rem;
       }
       .capabilities {
-        padding: 1.25rem 1.15rem;
-        margin-bottom: 2rem;
+        padding: 1.2rem 1.1rem;
+        margin-bottom: 1.85rem;
       }
       .cap-grid {
         grid-template-columns: 1fr;
-        gap: 1rem;
+        gap: 0.95rem;
       }
       .section {
-        margin-bottom: 2.25rem;
+        margin-bottom: 2.1rem;
       }
       .section-header h2 {
-        font-size: 1.38rem;
+        font-size: 1.35rem;
       }
       .card {
-        padding: 1.2rem 1.15rem;
+        padding: 1.15rem 1.1rem;
+        min-width: 0;
       }
       .card-top {
         flex-direction: column;
@@ -709,17 +741,17 @@
         white-space: normal;
       }
       .card h3 {
-        font-size: 1.12rem;
+        font-size: 1.1rem;
       }
       .card-footer {
         flex-direction: column;
         align-items: flex-start;
       }
       .closing {
-        padding: 1.4rem 1.25rem;
+        padding: 1.35rem 1.15rem;
       }
       .closing h3 {
-        font-size: 1.18rem;
+        font-size: 1.15rem;
       }
     }
 
