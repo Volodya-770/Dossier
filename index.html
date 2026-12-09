@@ -598,6 +598,46 @@
       max-width: 780px;
     }
 
+    /* Floating Back to Top Button */
+    .back-to-top {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 60;
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.4);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: opacity 0.22s ease, transform 0.22s ease, background 0.18s ease;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background: var(--accent);
+    }
+
+    .back-to-top:active {
+      transform: scale(0.96);
+    }
+
     /* Responsive */
     @media (max-width: 860px) {
       .toolbar {
@@ -770,7 +810,8 @@
         print-color-adjust: exact;
       }
 
-      .toolbar {
+      .toolbar,
+      .back-to-top {
         display: none !important;
       }
 
@@ -1330,15 +1371,37 @@
     </footer>
   </main>
 
+  <!-- Floating Back to Top Button -->
+  <button class="back-to-top" id="backToTopBtn" type="button" aria-label="Volver arriba" title="Volver arriba">
+    ↑
+  </button>
+
   <script>
     (function () {
       const printBtn = document.getElementById('printBtn');
+      const backToTopBtn = document.getElementById('backToTopBtn');
       const filterBtns = document.querySelectorAll('.filter-btn');
       const sections = document.querySelectorAll('.section[data-category]');
 
       // Print / Export PDF
       printBtn.addEventListener('click', () => {
         window.print();
+      });
+
+      // Floating Back to Top visibility & scroll
+      function toggleBackToTop() {
+        if (window.scrollY > 280) {
+          backToTopBtn.classList.add('visible');
+        } else {
+          backToTopBtn.classList.remove('visible');
+        }
+      }
+
+      window.addEventListener('scroll', toggleBackToTop, { passive: true });
+      toggleBackToTop();
+
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
       // Category Filters with automatic smooth scroll to the selected section
