@@ -638,6 +638,73 @@
       transform: scale(0.96);
     }
 
+    /* Floating Active Filter Indicator */
+    .active-filter-pill {
+      position: fixed;
+      left: 1rem;
+      bottom: 1.25rem;
+      z-index: 60;
+      max-width: calc(100vw - 5.25rem);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.65rem 0.5rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      border: 1px solid rgba(147, 197, 253, 0.28);
+      box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.4);
+      font-size: 0.78rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .active-filter-pill.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .filter-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #60a5fa;
+      flex: 0 0 auto;
+    }
+
+    .active-filter-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .clear-filter-btn {
+      flex: 0 0 auto;
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+
+    .clear-filter-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
     /* Responsive */
     @media (max-width: 860px) {
       .toolbar {
@@ -811,7 +878,8 @@
       }
 
       .toolbar,
-      .back-to-top {
+      .back-to-top,
+      .active-filter-pill {
         display: none !important;
       }
 
@@ -1371,6 +1439,15 @@
     </footer>
   </main>
 
+  <!-- Floating Active Filter Indicator -->
+  <div class="active-filter-pill" id="activeFilterPill" role="status" aria-live="polite">
+    <span class="filter-dot" aria-hidden="true"></span>
+    <span class="active-filter-text" id="activeFilterText"></span>
+    <button class="clear-filter-btn" id="clearFilterBtn" type="button" aria-label="Quitar filtro y ver todos" title="Quitar filtro">
+      ✕
+    </button>
+  </div>
+
   <!-- Floating Back to Top Button -->
   <button class="back-to-top" id="backToTopBtn" type="button" aria-label="Volver arriba" title="Volver arriba">
     ↑
@@ -1380,6 +1457,9 @@
     (function () {
       const printBtn = document.getElementById('printBtn');
       const backToTopBtn = document.getElementById('backToTopBtn');
+      const activeFilterPill = document.getElementById('activeFilterPill');
+      const activeFilterText = document.getElementById('activeFilterText');
+      const clearFilterBtn = document.getElementById('clearFilterBtn');
       const filterBtns = document.querySelectorAll('.filter-btn');
       const sections = document.querySelectorAll('.section[data-category]');
 
@@ -1404,29 +1484,46 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
+      function applyFilter(filter, label, shouldScroll) {
+        filterBtns.forEach((b) => {
+          b.classList.toggle('active', b.dataset.filter === filter);
+        });
+
+        let firstVisible = null;
+        sections.forEach((sec) => {
+          if (filter === 'all' || sec.dataset.category === filter) {
+            sec.classList.remove('hidden');
+            if (!firstVisible) firstVisible = sec;
+          } else {
+            sec.classList.add('hidden');
+          }
+        });
+
+        if (filter === 'all') {
+          activeFilterPill.classList.remove('visible');
+          activeFilterText.textContent = '';
+          if (shouldScroll) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        } else {
+          activeFilterText.textContent = 'Filtro: ' + label;
+          activeFilterPill.classList.add('visible');
+          if (shouldScroll && firstVisible) {
+            firstVisible.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      }
+
       // Category Filters with automatic smooth scroll to the selected section
       filterBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
-          filterBtns.forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          const filter = btn.dataset.filter;
-          let firstVisible = null;
-
-          sections.forEach((sec) => {
-            if (filter === 'all' || sec.dataset.category === filter) {
-              sec.classList.remove('hidden');
-              if (!firstVisible) firstVisible = sec;
-            } else {
-              sec.classList.add('hidden');
-            }
-          });
-
-          if (filter === 'all') {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          } else if (firstVisible) {
-            firstVisible.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
+          applyFilter(btn.dataset.filter, btn.textContent.trim(), true);
         });
+      });
+
+      // Clear active filter from floating pill
+      clearFilterBtn.addEventListener('click', () => {
+        applyFilter('all', '', true);
       });
     })();
   </script>
